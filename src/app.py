@@ -1,6 +1,9 @@
+import os
 from flask import Flask
 
 app = Flask(__name__)
+
+API_KEY = os.getenv("API_KEY")
 
 @app.route("/")
 def home():

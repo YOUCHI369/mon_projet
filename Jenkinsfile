@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Clonage') {
             steps {
-                git branch: 'main', credentialsId: 'github-token', url: 'https://github.com/YOUCHI369/mon_projet.git'
+                git branch: 'main', url: 'https://github.com/YOUCHI369/mon_projet.git'
             }
         }
         stage('Setup') {
@@ -53,7 +53,7 @@ pipeline {
                 if command -v zap-baseline.py >/dev/null 2>&1; then
                     zap-baseline.py -t http://localhost:5000 || true
                 else
-                    echo "OWASP ZAP non installe (espace disque limite) - Verification headers HTTP via curl :"
+                    echo "Verification headers HTTP via curl :"
                     curl -i -s http://localhost:5000
                 fi
                 kill $APP_PID || true

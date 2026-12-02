@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     environment {
+        PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
         TRIVY_CACHE_DIR = '/mnt/containerd-new/trivy-cache'
         TMPDIR = '/mnt/containerd-new/tmp'
     }
@@ -9,7 +10,7 @@ pipeline {
     stages {
         stage('Clonage') {
             steps {
-                git branch: 'main', url: 'https://github.com/YOUCHI369/mon_projet.git'
+                checkout scm
             }
         }
         stage('Setup') {

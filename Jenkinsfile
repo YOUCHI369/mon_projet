@@ -24,7 +24,7 @@ pipeline {
         }
         stage('Tests unitaires') {
             steps {
-                sh 'venv/bin/pytest tests/'
+                sh 'venv/bin/python -m pytest tests/'
             }
         }
         stage('SAST - Bandit') {
@@ -48,7 +48,7 @@ pipeline {
         stage('DAST - OWASP ZAP') {
             steps {
                 sh '''
-                venv/bin/python src/app.py &
+                venv/bin/python src/app.py >/dev/null 2>&1 &
                 APP_PID=$!
                 sleep 5
                 if command -v zap-baseline.py >/dev/null 2>&1; then

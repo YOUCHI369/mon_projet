@@ -7,7 +7,7 @@ API_KEY = os.getenv("API_KEY")
 
 @app.route("/")
 def home():
-    return "Hello DevSecOps - Demo 10:02:30"
+    return "Hello DevSecOps - Ready 10:11:57"
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
